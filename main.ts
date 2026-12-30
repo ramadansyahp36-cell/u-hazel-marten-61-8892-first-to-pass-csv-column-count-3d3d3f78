@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, readdirSync } from "fs";
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const name = readdirSync(inputDir).find((f) => f.endsWith(".in"));
+if (!name) throw new Error("no .in file in " + inputDir);
 const data = readFileSync(inputDir + "/" + name);
 
 const counts: number[] = [];
